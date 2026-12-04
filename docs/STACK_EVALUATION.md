@@ -160,6 +160,8 @@ La versión mínima del sistema operativo tampoco queda aprobada: el prototipo a
 
 - Microsoft Learn — WinUI 3: https://learn.microsoft.com/windows/apps/WinUI
 - Microsoft Learn — Windows App SDK: https://learn.microsoft.com/windows/apps/windows-app-sdk/
+- Microsoft Learn — Descargas y versiones estables de Windows App SDK: https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads
+- Microsoft Learn — Múltiples ventanas WinUI: https://learn.microsoft.com/windows/apps/develop/ui/multiple-windows
 - Microsoft Learn — Windows developer FAQ: https://learn.microsoft.com/windows/apps/get-started/windows-developer-faq
 - Microsoft Learn — Despliegue de aplicaciones no empaquetadas: https://learn.microsoft.com/windows/apps/windows-app-sdk/deploy-unpackaged-apps
 - Microsoft Learn — Interoperabilidad de composición nativa: https://learn.microsoft.com/windows/apps/develop/composition/composition-native-interop
