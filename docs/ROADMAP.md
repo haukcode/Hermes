@@ -10,11 +10,12 @@ La hoja de ruta está organizada por reducción de riesgo y validación. No equi
 - [ ] Definir el alcance del primer prototipo.
 
 ## Fase 1 — Auditoría de la referencia
-- [ ] Inventariar el código, dependencias y módulos de FluidWin.
-- [ ] Mapear cada módulo a los requisitos de Hermes.
-- [ ] Clasificar: reutilizar, adaptar, reescribir o descartar.
-- [ ] Revisar riesgos de integración, recuperación, accesibilidad y licencias.
-- [ ] Proponer arquitectura y stack con evidencia.
+- [x] Inventariar el código, dependencias y módulos de FluidWin (auditoría estática; falta compilación/ejecución en Windows).
+- [x] Mapear cada módulo a los requisitos de Hermes.
+- [x] Clasificar: reutilizar, adaptar, reescribir o descartar.
+- [x] Revisar riesgos de integración, recuperación y licencia; la validación de accesibilidad en Windows sigue pendiente.
+- [x] Documentar una propuesta preliminar de arquitectura basada en la auditoría.
+- [ ] Comparar stacks/frameworks y validar opciones mediante un prototipo vertical en Windows.
 
 ## Fase 2 — Sistema visual y prototipo
 - [ ] Definir tokens visuales, tipografía, iconografía, superficies y motion.
