@@ -42,7 +42,7 @@ Hermes es un shell de escritorio que se ejecuta sobre Windows y aporta una exper
 
 FluidWin es la referencia de partida para estudiar soluciones ya probadas en Windows: Dock, Notch, notificaciones, controles de audio, búsqueda, animaciones, multimonitor y restauración segura del sistema. Hermes tiene una identidad, alcance y decisiones de producto propios. No se deben trasladar automáticamente sus diseños, prioridades, limitaciones ni funciones.
 
-La rama `main` conserva el estado histórico del repositorio FluidWin. El rediseño de Hermes se desarrolla en una rama separada para mantener la reversibilidad.
+La rama `main` contiene la nueva base documental de Hermes. El código original de FluidWin se conserva sin modificaciones en `fluidwin-archive-2026-12-04`; la rama `hermes-shell-rebuild` mantiene el punto de reconstrucción inicial.
 
 ## Estado de implementación
 
