@@ -38,13 +38,16 @@ No usar inyección en procesos de terceros ni modificar archivos protegidos de W
 
 ## 4. Candidatos tecnológicos
 
-El repositorio de referencia FluidWin está escrito en C++ y contiene experiencia acumulada en integración con Windows. C++/Win32 puede evaluarse como candidato para componentes de bajo nivel, pero no se da por aprobado para toda la interfaz ni se presupone que su arquitectura actual sea adecuada para Hermes.
+La comparación inicial está documentada en `docs/STACK_EVALUATION.md`.
 
-Antes de elegir stack:
-1. Inventariar módulos, dependencias, APIs, licencias y pruebas del código de referencia.
-2. Identificar qué partes son reutilizables, cuáles requieren adaptación y cuáles deben descartarse.
-3. Comparar alternativas nativas de Windows en estabilidad, rendimiento, accesibilidad, mantenibilidad y complejidad.
-4. Presentar la recomendación y sus consecuencias para aprobación.
+**Recomendación preliminar, pendiente de validación:** WinUI 3 + C# para la interfaz y lógica de producto, con una capa Windows.Platform que use Win32/COM/WinRT. C++ se reservaría para subsistemas aislados cuando una prueba demuestre una necesidad concreta. WPF + C# permanece como alternativa de respaldo; C++ nativo como referencia para integración y composición de bajo nivel.
+
+Esta recomendación no constituye una decisión de arquitectura aprobada. Antes de elegir stack:
+1. Validar el prototipo vertical en Windows real.
+2. Comprobar ventanas/superficies múltiples, transparencia, foco, z-order, DPI y multimonitor.
+3. Medir consumo y respuesta en reposo y con animaciones.
+4. Verificar cierre, recuperación y despliegue sin privilegios innecesarios.
+5. Registrar la versión mínima de Windows y las dependencias requeridas.
 
 ## 5. Seguridad y recuperación
 
