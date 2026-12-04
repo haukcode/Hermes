@@ -34,6 +34,7 @@ Hermes es un shell de escritorio que se ejecuta sobre Windows y aporta una exper
 - [Arquitectura y criterios técnicos](docs/ARCHITECTURE.md)
 - [Hoja de ruta](docs/ROADMAP.md)
 - [FluidWin como referencia](docs/FLUIDWIN_REFERENCE.md)
+- [Auditoría técnica de FluidWin](docs/FLUIDWIN_TECHNICAL_AUDIT.md)
 - [Decisiones y estado](docs/DECISIONS.md)
 
 ## Relación con FluidWin
