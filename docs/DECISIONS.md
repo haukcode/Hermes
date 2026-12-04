@@ -43,6 +43,7 @@ Este registro diferencia decisiones confirmadas de propuestas y cuestiones abier
 ## Propuestas, no decisiones
 
 - Mantener C++/Win32 como candidato para integración de bajo nivel por ser la tecnología de FluidWin.
+- Evaluar WinUI 3 + C# como interfaz principal, con una capa Win32/COM/WinRT y C++ solo para subsistemas justificados; la recomendación sigue pendiente de prototipo.
 - Preferir APIs documentadas y evitar inyección en procesos de terceros.
 - No incluir telemetría por defecto.
 - Implementar una salida de emergencia independiente del hilo principal.
