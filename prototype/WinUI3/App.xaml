@@ -7,11 +7,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
-            <AcrylicBrush x:Key="HermesSurfaceBrush"
-                          BackgroundSource="Backdrop"
-                          TintColor="#FF171B24"
-                          TintOpacity="0.86"
-                          FallbackColor="#FF171B24" />
+            <SolidColorBrush x:Key="HermesSurfaceBrush"
+                             Color="#FF171B24" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
