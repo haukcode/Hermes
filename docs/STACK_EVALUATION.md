@@ -145,7 +145,18 @@ WinUI 3 forma parte del Windows App SDK. La documentación de Microsoft indica q
 
 La versión mínima de Windows no queda decidida por esta evaluación. Aunque Windows App SDK tiene compatibilidad documentada con versiones de Windows 10 desde 1809, cada API puede imponer requisitos superiores. Hermes debe elegir su versión mínima después de comprobar las APIs concretas que necesita y el público objetivo.
 
-## 8. Fuentes oficiales consultadas
+## 8. Versión del SDK y despliegue para el prototipo
+
+La documentación oficial consultada el **4 de diciembre de 2026** identifica **Windows App SDK 2.7.0** como la versión estable más reciente. El scaffold experimental fija esa versión para que el prototipo sea reproducible; debe revisarse antes de cada actualización importante y no implica que Hermes deba seguir siempre la versión más nueva.
+
+El prototipo usa inicialmente despliegue **unpackaged y self-contained** para evitar depender de que el runtime de Windows App SDK esté instalado por separado en la máquina de prueba. La contrapartida es un resultado de compilación mayor y más consumo de almacenamiento/memoria que un despliegue framework-dependent. Esto es una comodidad de prototipado, no una decisión de distribución. Para Hermes final se compararán:
+- MSIX/framework-dependent, con identidad de paquete y runtime gestionado.
+- Unpackaged/framework-dependent, que requiere instalar y resolver el runtime.
+- Unpackaged/self-contained, más autónomo pero con mayor tamaño y coste de actualización.
+
+La versión mínima del sistema operativo tampoco queda aprobada: el prototipo apunta inicialmente a Windows 10 build 19041 para establecer un suelo de desarrollo, pero la compatibilidad real de cada API se verificará antes de definir soporte oficial.
+
+## 9. Fuentes oficiales consultadas
 
 - Microsoft Learn — WinUI 3: https://learn.microsoft.com/windows/apps/WinUI
 - Microsoft Learn — Windows App SDK: https://learn.microsoft.com/windows/apps/windows-app-sdk/
