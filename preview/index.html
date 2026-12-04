@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1019">
+<title>Hermes — Preview de escritorio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--ink:#f4f6fb;--muted:#a5afc1;--line:rgba(226,235,255,.13);--glass:rgba(19,27,41,.72);--glass2:rgba(24,34,51,.88);--accent:#8bb8ff;--dock-w:fit-content}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,"Segoe UI Variable",Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;user-select:none}
+button,input{font:inherit}button{color:inherit;border:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wallpaper{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 76% 48%,rgba(32,91,132,.34),transparent 42%),radial-gradient(ellipse at 28% 75%,rgba(60,54,119,.28),transparent 44%),linear-gradient(135deg,#101a2b 0%,#111827 48%,#0a111c 100%)}
+.wallpaper:before,.wallpaper:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.wallpaper:before{width:68vw;height:68vw;max-width:1000px;max-height:1000px;right:-14vw;top:4vh;border:1px solid rgba(151,197,255,.11);box-shadow:0 0 0 5vw rgba(126,177,231,.025),0 0 0 11vw rgba(126,177,231,.02),0 0 120px rgba(65,133,190,.13)}
+.wallpaper:after{width:48vw;height:48vw;left:-18vw;bottom:-28vw;background:radial-gradient(circle,rgba(83,80,154,.2),transparent 68%)}
+.desktop-label{position:absolute;left:34px;bottom:34px;color:rgba(226,235,249,.42);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.topbar{position:absolute;top:17px;left:50%;transform:translateX(-50%);height:43px;display:flex;align-items:center;gap:17px;padding:0 13px;border-radius:22px;color:#eaf1fb;background:rgba(9,14,23,.22);transition:background .2s,box-shadow .2s;z-index:10}
+.topbar:hover,.topbar:focus-within{background:rgba(16,24,37,.48);box-shadow:0 0 0 1px rgba(230,239,255,.09)}
+.top-module{display:flex;align-items:center;gap:7px;background:transparent;color:inherit;padding:6px 5px;border-radius:10px;font-size:12px;white-space:nowrap}
+.top-module:hover{background:rgba(255,255,255,.08)}.top-module .sym{font-size:14px;color:#c9d8ef}
+.clock{display:flex;flex-direction:column;align-items:center;line-height:1.12;min-width:64px}.clock strong{font-size:13px;font-weight:650;letter-spacing:.04em}.clock small{font-size:9px;color:#aebbd0;margin-top:3px}
+.top-divider{height:18px;width:1px;background:rgba(230,239,255,.15)}
+.dock-wrap{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100vw - 28px)}
+.dock{height:72px;display:flex;align-items:center;gap:7px;padding:8px 12px;background:rgba(16,23,35,.76);border:1px solid rgba(230,239,255,.16);border-radius:19px;box-shadow:0 16px 46px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);transition:transform .22s,background .22s}
+.start-button{width:49px;height:50px;display:grid;place-items:center;border-radius:13px;background:rgba(139,184,255,.12);color:var(--start-color,#8bb8ff);position:relative;flex:none}
+.start-button:after{content:"";position:absolute;right:-9px;height:34px;width:1px;background:rgba(255,255,255,.16)}
+.start-mark{width:21px;height:21px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;transform:skewY(-5deg)}
+.start-mark i{display:block;background:currentColor;border-radius:2px}
+.dock-items{display:flex;align-items:center;gap:6px;padding-left:7px}.dock-app{width:49px;height:50px;border-radius:13px;background:transparent;display:grid;place-items:center;position:relative;transition:transform .16s,background .16s;flex:none}
+.dock-app:hover{transform:translateY(-5px);background:rgba(255,255,255,.09)}.dock-app.active:after{content:"";position:absolute;bottom:-5px;width:5px;height:5px;border-radius:50%;background:var(--dock-accent,#8bb8ff);box-shadow:0 0 9px var(--dock-accent,#8bb8ff)}
+.dock-app .app-glyph{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:19px;font-weight:650;box-shadow:inset 0 1px rgba(255,255,255,.22),0 3px 8px rgba(0,0,0,.22)}
+.dock-app .app-name{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:rgba(13,19,29,.92);padding:5px 8px;border:1px solid var(--line);border-radius:7px;opacity:0;pointer-events:none;transition:opacity .12s}
+.dock-app:hover .app-name{opacity:1}.dock-separator{width:1px;height:32px;background:rgba(255,255,255,.16);margin:0 4px}
+.dock-indicators{display:flex;gap:6px;height:6px;align-items:center}.dock-indicators i{width:5px;height:5px;border-radius:50%;background:rgba(210,224,245,.28)}.dock-indicators i.active{background:var(--dock-accent,#8bb8ff);box-shadow:0 0 8px var(--dock-accent,#8bb8ff)}
+.dock-switch-label{font-size:12px;letter-spacing:.02em;color:#edf4ff;min-width:160px;text-align:center;display:none}.dock.switching .dock-items{display:none}.dock.switching .dock-switch-label{display:block}.dock.switching .start-button{opacity:.8}
+.start-panel,.control-panel,.app-window{position:absolute;background:rgba(17,25,38,.88);border:1px solid rgba(224,235,255,.15);box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(32px) saturate(145%);-webkit-backdrop-filter:blur(32px) saturate(145%);z-index:30}
+.start-panel{width:min(570px,calc(100vw - 28px));max-height:min(680px,calc(100vh - 145px));left:50%;bottom:103px;transform:translateX(-50%) translateY(12px);border-radius:23px;padding:22px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;overflow:auto}
+.start-panel.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.panel-heading h2{font-size:19px;margin:0;font-weight:650}.eyebrow{font-size:10px;color:#9caec7;letter-spacing:.15em;text-transform:uppercase}
+.searchbox{display:flex;align-items:center;gap:10px;height:45px;border:1px solid rgba(224,235,255,.15);background:rgba(5,10,18,.34);border-radius:12px;padding:0 13px;margin-bottom:22px}.searchbox span{color:#9fb4d2}.searchbox input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:13px;user-select:text}.searchbox input::placeholder{color:#8190a7}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:12px;color:#bdc9db;font-weight:600}.section-title button{background:transparent;color:#9eb8dc;font-size:11px}
+.app-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:21px}.start-app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 3px;border-radius:12px;background:transparent;color:#dfe7f4;font-size:10px;min-width:0}.start-app:hover{background:rgba(255,255,255,.07)}.start-app .app-glyph{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 1px rgba(255,255,255,.2)}
+.all-apps{border-top:1px solid rgba(255,255,255,.1);padding-top:15px}.all-apps-list{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.all-apps.expanded .all-apps-list{display:grid}.all-apps-list button{background:transparent;border-radius:9px;padding:9px;text-align:left;color:#d9e3f2;font-size:12px}.all-apps-list button:hover{background:rgba(255,255,255,.07)}
+.control-panel{top:70px;right:22px;width:min(370px,calc(100vw - 28px));border-radius:20px;padding:17px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .18s,transform .18s;max-height:calc(100vh - 100px);overflow:auto}.control-panel.open{opacity:1;pointer-events:auto;transform:translateY(0)}
+.control-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.control-head strong{font-size:14px}.control-head small{font-size:10px;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick{padding:13px;border-radius:12px;background:rgba(255,255,255,.065);text-align:left;display:flex;align-items:center;gap:10px;font-size:12px}.quick.on{background:rgba(111,164,239,.2);box-shadow:inset 0 0 0 1px rgba(139,184,255,.18)}.quick .qicon{font-size:17px;color:#b9d4fb}
+.slider-row{margin-top:15px;padding:12px;border-radius:12px;background:rgba(255,255,255,.045)}.slider-row label{display:flex;justify-content:space-between;font-size:11px;color:#c8d4e5;margin-bottom:9px}.slider-row input{width:100%;accent-color:#91baff}
+.panel-section{border-top:1px solid rgba(255,255,255,.1);margin-top:15px;padding-top:14px}.panel-section h3{font-size:12px;margin:0 0 10px}.notification{display:flex;gap:10px;padding:10px;border-radius:11px;background:rgba(255,255,255,.045);margin-top:7px}.notification .nicon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(143,182,239,.15)}.notification strong{display:block;font-size:11px;margin-bottom:3px}.notification p{margin:0;color:#aebbd0;font-size:10px;line-height:1.4}
+.app-window{width:min(570px,calc(100vw - 36px));height:min(390px,calc(100vh - 180px));left:50%;top:50%;transform:translate(-50%,-50%);border-radius:18px;overflow:hidden;display:none}.app-window.open{display:flex;flex-direction:column}.window-title{height:49px;display:flex;align-items:center;padding:0 15px;border-bottom:1px solid rgba(255,255,255,.09);gap:9px;font-size:12px;color:#d9e5f6}.window-title .app-glyph{width:25px;height:25px;border-radius:7px;display:grid;place-items:center}.window-title button{margin-left:auto;background:transparent;color:#9eacc0;font-size:19px}.window-body{padding:23px;overflow:auto}.window-body h2{font-size:22px;margin:0 0 8px}.window-body p{font-size:12px;color:#aab8cc;line-height:1.6}.mock-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.mock-card{padding:15px;border-radius:12px;background:rgba(255,255,255,.055);font-size:11px;color:#bdcce0}
+.status-note{position:absolute;right:22px;bottom:110px;color:rgba(225,235,249,.48);font-size:10px;letter-spacing:.06em}
+@media(max-width:600px){.topbar{top:10px;gap:8px;padding:0 8px}.top-module{font-size:10px}.top-module .label{display:none}.dock-wrap{bottom:10px}.dock{height:65px;padding:6px 8px;gap:4px;border-radius:16px}.start-button,.dock-app{width:43px;height:47px}.dock-app .app-glyph{width:31px;height:31px}.dock-items{gap:2px;padding-left:5px}.app-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.start-panel{bottom:88px;padding:17px}.status-note{display:none}.desktop-label{left:17px;bottom:88px}}
+</style>
+</head>
+<body>
+<div class="wallpaper"></div>
+<div class="desktop-label">HERMES · ENTORNO DE ESCRITORIO</div>
+<div class="topbar" aria-label="Barra superior Hermes">
+  <button class="top-module" data-panel="wifi" title="Wi-Fi"><span class="sym">⌁</span><span class="label">Wi-Fi</span></button>
+  <button class="top-module" data-panel="audio" title="Audio"><span class="sym">◖</span><span class="label">Audio</span></button>
+  <div class="top-divider"></div>
+  <button class="top-module" id="clockButton" title="Abrir centro de control"><span class="clock"><strong id="clock">16:42</strong><small id="date">VIE · 04 DIC</small></span></button>
+  <div class="top-divider"></div>
+  <button class="top-module" data-panel="battery" title="Batería"><span class="sym">▰</span><span class="label">100%</span></button>
+  <button class="top-module" id="bellButton" title="Notificaciones"><span class="sym">♧</span></button>
+</div>
+
+<div class="start-panel" id="startPanel" role="dialog" aria-label="Inicio">
+  <div class="panel-heading"><div><div class="eyebrow">HERMES · INICIO</div><h2>Buenas tardes</h2></div><span class="eyebrow">PREVIEW</span></div>
+  <div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Buscar aplicaciones, archivos y ajustes..." autocomplete="off"></div>
+  <div class="section-title"><span>Ancladas</span><button id="editPins">Organización de ejemplo</button></div>
+  <div class="app-grid" id="pinnedGrid"></div>
+  <div class="all-apps" id="allApps">
+    <div class="section-title"><span>Todas las aplicaciones</span><button id="toggleAll">Mostrar <span>⌄</span></button></div>
+    <div class="all-apps-list" id="allAppsList"></div>
+  </div>
+</div>
+
+<div class="control-panel" id="controlPanel" role="dialog" aria-label="Centro de control y notificaciones">
+  <div class="control-head"><div><strong>Centro de control</strong><br><small>Viernes, 4 de diciembre</small></div><button id="closeControl" aria-label="Cerrar">✕</button></div>
+  <div class="quick-grid">
+    <button class="quick on"><span class="qicon">⌁</span> Wi-Fi conectado</button>
+    <button class="quick on"><span class="qicon">ᛒ</span> Bluetooth</button>
+    <button class="quick"><span class="qicon">◐</span> No molestar</button>
+    <button class="quick"><span class="qicon">☾</span> Luz nocturna</button>
+  </div>
+  <div class="slider-row"><label><span>Volumen general</span><span id="volumeValue">62%</span></label><input id="volume" type="range" min="0" max="100" value="62"></div>
+  <div class="slider-row"><label><span>Brillo</span><span id="brightnessValue">78%</span></label><input id="brightness" type="range" min="0" max="100" value="78"></div>
+  <div class="panel-section"><h3>Notificaciones recientes</h3>
+    <div class="notification"><div class="nicon">✉</div><div><strong>Correo · Resumen diario</strong><p>Tienes 2 mensajes nuevos. Esta es una notificación de muestra.</p></div></div>
+    <div class="notification"><div class="nicon">◷</div><div><strong>Calendario · Próximo evento</strong><p>Revisión de proyecto · Mañana, 10:00</p></div></div>
+  </div>
+</div>
+
+<div class="app-window" id="appWindow" role="dialog" aria-label="Ventana de aplicación">
+  <div class="window-title"><span class="app-glyph" id="windowGlyph">◈</span><strong id="windowName">Aplicación</strong><button id="closeWindow" aria-label="Cerrar ventana">×</button></div>
+  <div class="window-body"><div class="eyebrow">VENTANA DE EJEMPLO</div><h2 id="windowTitle">Bienvenido a Hermes</h2><p id="windowDescription">Esta ventana simula la apertura y activación de una aplicación. En esta preview no se inicia ni controla software real de Windows.</p><div class="mock-cards"><div class="mock-card">Estado<br><strong>En primer plano</strong></div><div class="mock-card">Superficie<br><strong>Ventana Hermes</strong></div></div></div>
+</div>
+<div class="status-note">PREVIEW INTERACTIVA · DATOS SIMULADOS</div>
+
+<div class="dock-wrap">
+  <div class="dock" id="dock">
+    <button class="start-button" id="startButton" aria-label="Abrir Inicio" title="Inicio"><span class="start-mark"><i></i><i></i><i></i><i></i></span></button>
+    <div class="dock-items" id="dockItems"></div>
+    <div class="dock-switch-label" id="dockSwitchLabel">Trabajo</div>
+  </div>
+  <div class="dock-indicators" id="dockIndicators"><i class="active"></i><i></i><i></i></div>
+</div>
+<script>
+const apps=[
+ {id:"explorer",name:"Explorador",glyph:"▣",color:"linear-gradient(145deg,#72b8ed,#3274bd)"},
+ {id:"browser",name:"Navegador",glyph:"◎",color:"linear-gradient(145deg,#8bc6d9,#327c9d)"},
+ {id:"mail",name:"Correo",glyph:"✉",color:"linear-gradient(145deg,#82a9f3,#526dc4)"},
+ {id:"calendar",name:"Calendario",glyph:"▦",color:"linear-gradient(145deg,#e58c91,#b54d64)"},
+ {id:"photos",name:"Fotos",glyph:"✿",color:"linear-gradient(145deg,#e4a0bf,#9068bc)"},
+ {id:"settings",name:"Configuración",glyph:"⚙",color:"linear-gradient(145deg,#aab7c9,#65758d)"},
+ {id:"notes",name:"Notas",glyph:"▤",color:"linear-gradient(145deg,#e7d58c,#b28b49)"},
+ {id:"terminal",name:"Terminal",glyph:"›_",color:"linear-gradient(145deg,#738a9c,#35495e)"},
+ {id:"music",name:"Música",glyph:"♫",color:"linear-gradient(145deg,#d78bb5,#8a4f98)"},
+ {id:"store",name:"Tienda",glyph:"⌑",color:"linear-gradient(145deg,#7bc7b0,#3c8a79)"}
+];
+const docks=[{name:"Trabajo",accent:"#8bb8ff",apps:["explorer","browser","mail","calendar","notes","terminal"]},{name:"Creatividad",accent:"#c4a1ff",apps:["photos","music","browser","notes","store"]},{name:"Personal",accent:"#83d4bd",apps:["browser","photos","calendar","music","explorer"]}];
+let activeDock=0, switchTimer=null, activeApp=null;
+const $=id=>document.getElementById(id);
+function appById(id){return apps.find(a=>a.id===id)}
+function glyphMarkup(a){return '<span class="app-glyph" style="background:'+a.color+'">'+a.glyph+'</span>'}
+function renderDock(){
+ const d=docks[activeDock];$('dock').style.setProperty('--dock-accent',d.accent);$('dock').style.setProperty('--start-color','#8bb8ff');
+ $('dockItems').innerHTML=d.apps.map(id=>{const a=appById(id);return '<button class="dock-app '+(activeApp===id?'active':'')+'" data-app="'+id+'" title="'+a.name+'">'+glyphMarkup(a)+'<span class="app-name">'+a.name+'</span></button>'}).join('');
+ $('dockIndicators').innerHTML=docks.map((x,i)=>'<i class="'+(i===activeDock?'active':'')+'" style="'+(i===activeDock?'background:'+d.accent:'')+'"></i>').join('');
+ $('dockSwitchLabel').textContent=d.name;
+}
+function renderStart(){
+ $('pinnedGrid').innerHTML=apps.slice(0,8).map(a=>'<button class="start-app" data-app="'+a.id+'">'+glyphMarkup(a)+'<span>'+a.name+'</span></button>').join('');
+ $('allAppsList').innerHTML=apps.map(a=>'<button data-app="'+a.id+'">'+a.glyph+'　'+a.name+'</button>').join('');
+}
+function openApp(id){
+ const a=appById(id);if(!a)return;activeApp=id;renderDock();$('windowGlyph').textContent=a.glyph;$('windowGlyph').style.background=a.color;$('windowName').textContent=a.name;$('windowTitle').textContent=a.name;$('windowDescription').textContent='La ventana de '+a.name+' está abierta en primer plano. Esta interacción es simulada y sirve para probar los estados visuales del Dock y las ventanas.';$('appWindow').classList.add('open');closeStart();closeControl();
+}
+function closeStart(){$('startPanel').classList.remove('open')}
+function closeControl(){$('controlPanel').classList.remove('open')}
+$('startButton').addEventListener('click',()=>{$('startPanel').classList.toggle('open');closeControl();$('appWindow').classList.remove('open');if($('startPanel').classList.contains('open'))setTimeout(()=>$('searchInput').focus(),100)});
+$('clockButton').addEventListener('click',()=>{$('controlPanel').classList.toggle('open');closeStart()});
+$('bellButton').addEventListener('click',()=>{$('controlPanel').classList.toggle('open');closeStart()});
+$('closeControl').addEventListener('click',closeControl);
+$('closeWindow').addEventListener('click',()=>{$('appWindow').classList.remove('open');activeApp=null;renderDock()});
+document.addEventListener('click',e=>{
+ const app=e.target.closest('[data-app]');if(app){openApp(app.dataset.app);return}
+ if(!e.target.closest('#startPanel,#startButton'))closeStart();
+ if(!e.target.closest('#controlPanel,.topbar'))closeControl();
+});
+$('toggleAll').addEventListener('click',()=>{const expanded=$('allApps').classList.toggle('expanded');$('toggleAll').innerHTML=expanded?'Ocultar <span>⌃</span>':'Mostrar <span>⌄</span>'});
+$('volume').addEventListener('input',e=>$('volumeValue').textContent=e.target.value+'%');
+$('brightness').addEventListener('input',e=>$('brightnessValue').textContent=e.target.value+'%');
+document.querySelectorAll('.quick').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+$('searchInput').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('es');document.querySelectorAll('#pinnedGrid .start-app').forEach(b=>b.style.display=b.textContent.toLocaleLowerCase('es').includes(q)?'':'none');$('allApps').classList.toggle('expanded',!!q);$('allAppsList').querySelectorAll('button').forEach(b=>b.style.display=b.textContent.toLocaleLowerCase('es').includes(q)?'':'none')});
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{$('controlPanel').classList.add('open');closeStart();}));
+$('dock').addEventListener('wheel',e=>{e.preventDefault();const dir=Math.sign(e.deltaY);activeDock=(activeDock+dir+docks.length)%docks.length;$('dock').classList.add('switching');renderDock();clearTimeout(switchTimer);switchTimer=setTimeout(()=>$('dock').classList.remove('switching'),850)},{passive:false});
+function updateClock(){const now=new Date();$('clock').textContent=new Intl.DateTimeFormat('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false}).format(now);$('date').textContent=new Intl.DateTimeFormat('es-CL',{weekday:'short',day:'2-digit',month:'short'}).format(now).replaceAll('.','').toUpperCase()}
+renderDock();renderStart();updateClock();setInterval(updateClock,15000);
+</script>
+</body>
+</html>
