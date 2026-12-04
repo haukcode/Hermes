@@ -17,6 +17,7 @@ La hoja de ruta está organizada por reducción de riesgo y validación. No equi
 - [x] Documentar una propuesta preliminar de arquitectura basada en la auditoría.
 - [x] Comparar stacks/frameworks y documentar recomendación preliminar (ver `docs/STACK_EVALUATION.md`).
 - [ ] Validar la recomendación mediante un prototipo vertical en Windows.
+- [ ] Scaffold WinUI 3 creado en la rama `prototype/winui3-vertical-slice`; pendiente compilar y probar en Windows real.
 
 ## Fase 2 — Sistema visual y prototipo
 - [ ] Definir tokens visuales, tipografía, iconografía, superficies y motion.
