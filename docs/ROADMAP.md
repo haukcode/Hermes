@@ -15,7 +15,8 @@ La hoja de ruta está organizada por reducción de riesgo y validación. No equi
 - [x] Clasificar: reutilizar, adaptar, reescribir o descartar.
 - [x] Revisar riesgos de integración, recuperación y licencia; la validación de accesibilidad en Windows sigue pendiente.
 - [x] Documentar una propuesta preliminar de arquitectura basada en la auditoría.
-- [ ] Comparar stacks/frameworks y validar opciones mediante un prototipo vertical en Windows.
+- [x] Comparar stacks/frameworks y documentar recomendación preliminar (ver `docs/STACK_EVALUATION.md`).
+- [ ] Validar la recomendación mediante un prototipo vertical en Windows.
 
 ## Fase 2 — Sistema visual y prototipo
 - [ ] Definir tokens visuales, tipografía, iconografía, superficies y motion.
