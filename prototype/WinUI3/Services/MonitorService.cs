@@ -15,7 +15,8 @@ internal static class MonitorService
         {
             var info = new MonitorInfoEx
             {
-                Size = Marshal.SizeOf<MonitorInfoEx>()
+                Size = Marshal.SizeOf<MonitorInfoEx>(),
+                Device = string.Empty
             };
 
             if (GetMonitorInfo(handle, ref info))
