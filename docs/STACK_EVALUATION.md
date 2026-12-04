@@ -164,7 +164,7 @@ La versión mínima del sistema operativo tampoco queda aprobada: el prototipo a
 - Microsoft Learn — Despliegue de aplicaciones no empaquetadas: https://learn.microsoft.com/windows/apps/windows-app-sdk/deploy-unpackaged-apps
 - Microsoft Learn — Interoperabilidad de composición nativa: https://learn.microsoft.com/windows/apps/develop/composition/composition-native-interop
 
-## 9. Estado y decisión pendiente
+## 10. Estado y decisión pendiente
 
 Esta evaluación **no aprueba automáticamente WinUI 3 ni modifica las decisiones de producto**. La recomendación es probar WinUI 3 + C# en un prototipo vertical y compararlo con una pequeña prueba Win32 nativa solo en los puntos donde el control de ventanas/composición pueda ser decisivo.
 
